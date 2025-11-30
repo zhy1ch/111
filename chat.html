@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DaiP智能聊天室</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="chat-container">
+        <!-- 顶部导航栏 -->
+        <header class="chat-header">
+            <div class="user-info">
+                <img src="https://ui-avatars.com/api/?name={{ username }}&background=random" alt="头像" class="avatar">
+                <div>
+                    <h3>{{ username }}</h3>
+                    <span class="status">在线</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="btn-icon" id="userListBtn">👥</button>
+                <a href="{{ url_for('logout') }}" class="btn-icon">🚪</a>
+            </div>
+        </header>
+
+        <!-- 主聊天区域 -->
+        <main class="chat-main">
+            <!-- 消息列表 -->
+            <div class="messages" id="messages">
+                <!-- 消息将通过JavaScript动态添加 -->
+            </div>
+
+            <!-- 在线用户列表（侧边栏） -->
+            <div class="user-list" id="userList">
+                <h4>在线用户 ( <span id="userCount">0</span> )</h4>
+                <ul id="users">
+                    <!-- 用户列表将通过JavaScript动态添加 -->
+                </ul>
+            </div>
+        </main>
+
+        <!-- 消息输入区域 -->
+        <footer class="chat-footer">
+            <form id="messageForm">
+                <div class="input-container">
+                    <button type="button" class="emoji-btn" id="emojiBtn">😊</button>
+                    <input type="text" id="messageInput" placeholder="请输入消息..." autocomplete="off">
+                    <button type="submit" class="send-btn">发送</button>
+                </div>
+                <!-- emoji选择器 -->
+                <div class="emoji-picker" id="emojiPicker">
+                    <div class="emoji-grid" id="emojiGrid">
+                        <!-- emoji将通过JavaScript动态生成 -->
+                    </div>
+                </div>
+            </form>
+        </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.6.0/socket.io.js"></script>
+    <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+</body>
+</html>
